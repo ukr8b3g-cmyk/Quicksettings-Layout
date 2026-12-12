@@ -38,7 +38,7 @@
 }
 .qs-native-dialog {
     color:var(--body-text-color,#e8edf3); background:var(--body-background-fill,#111827); border:1px solid #626d7d;
-    position:fixed; inset:auto; top:var(--qs-panel-top,5rem); right:1rem; z-index:20; margin:0;
+    position:fixed; inset:auto; top:var(--qs-panel-top,5rem); right:1rem; z-index:120; margin:0;
     border-radius:.65rem; padding:.8rem; width:min(39rem,calc(100vw - 2rem));
     max-height:calc(100dvh - var(--qs-panel-top,5rem) - 1rem); overflow:auto;
 }
@@ -75,3 +75,8 @@
 /* Explicit line breaks are zero-height and leave the original controls at native widths. */
 #quicksettings .qs-native-line-break { display:block; flex:0 0 100%; height:0; margin:0; padding:0; pointer-events:none; }
 #quicksettings > .qs-native-tools > button { min-height:2rem; font-size:.875rem; line-height:1.2; }
+
+/* The normal-flow button is used only if all existing lanes are full. */
+.qs-native-tools.qs-native-flow { display:flex; justify-content:flex-end; margin-block:.125rem; }
+.qs-native-tools[hidden] { display:none !important; }
+.qs-native-tools > button { min-height:2rem; font-size:.875rem; line-height:1.2; }

@@ -389,41 +389,46 @@
 
         function placeButton() {
             const outer = top.getBoundingClientRect();
-            if (!top.isConnected || outer.width === 0) { bar.style.visibility = "hidden"; return; }
+            if (!top.isConnected || outer.width === 0) { bar.hidden = true; return; }
+            bar.hidden = false;
             const fields = hosts.flatMap(row => [...row.children]).filter(el => el !== bar)
                 .map(el => el.getBoundingClientRect()).filter(rect => rect.width > 0 && rect.height > 0);
-            if (!fields.length) return;
-            const frame = bar.offsetParent?.getBoundingClientRect() || {left:0,top:0};
-            const set = (x,y) => {
+            function dock(x, y) {
+                if (bar.parentElement !== top) top.append(bar);
+                bar.classList.remove("qs-native-flow");
+                const frame = bar.offsetParent?.getBoundingClientRect() || {left:0,top:0};
                 bar.style.left = Math.round(x - frame.left) + "px";
                 bar.style.top = Math.round(y - frame.top) + "px";
                 bar.style.visibility = "visible";
-            };
-            const box = bar.getBoundingClientRect();
-            // Use first free space at the right of an existing native line. Never reduce the button to an icon.
+            }
+            const box = open.getBoundingClientRect();
             for (const rect of fields.slice().sort((a,b) => a.top - b.top)) {
                 if (rect.height < box.height) continue;
                 const y = rect.bottom - box.height;
                 const overlap = fields.filter(x => x.top < y + box.height && x.bottom > y);
                 const right = Math.max(...overlap.map(x => x.right));
                 if (outer.right - right >= box.width + 8) {
-                    set(outer.right - box.width, y);
+                    dock(outer.right - box.width, y);
                     return;
                 }
             }
-            // When all native lines are full, retain a normal labelled control beside the existing utilities.
-            const following = top.nextElementSibling;
+            const following = top.nextElementSibling === bar ? bar.nextElementSibling : top.nextElementSibling;
             const next = following?.getBoundingClientRect();
-            if (next?.width > 0 && next.height >= box.height) {
+            if (next?.width > 0 && next.height >= box.height && !following.matches("input, button, select, textarea, [role='button']")) {
                 const controls = [...following.querySelectorAll("input, button, select")].map(el=>el.getBoundingClientRect())
                     .filter(x=>x.width > 0 && x.height > 0);
                 const right = Math.max(next.left, ...controls.map(x=>x.right));
                 if (Math.min(outer.right, next.right) - right >= box.width + 8) {
-                    set(Math.min(outer.right, next.right) - box.width, next.top);
+                    dock(Math.min(outer.right, next.right) - box.width, next.top);
                     return;
                 }
             }
-            bar.style.visibility = "hidden";
+            // In a packed layout, retain a normal button in flow rather than shrinking or covering native controls.
+            if (top.nextElementSibling !== bar) top.after(bar);
+            bar.classList.add("qs-native-flow");
+            bar.style.left = "";
+            bar.style.top = "";
+            bar.style.visibility = "visible";
         }
         const schedulePlace = () => requestAnimationFrame(placeButton);
         const observer = new ResizeObserver(() => {
