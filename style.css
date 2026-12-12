@@ -1,0 +1,77 @@
+/* Lower panel ordering only. Never style the native quicksettings header. */
+.qs-panel-layout { display: flex; flex-direction: column; reading-flow: flex-visual; }
+.qs-panel-layout > .qs-layout-item { position: relative; flex: 0 0 auto; }
+.qs-panel-layout.qs-layout-editing > .qs-layout-item { padding-inline-start: 2rem; overflow: visible; }
+.qs-panel-layout .qs-layout-tools {
+    order: -1; align-self: flex-end; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: flex-end; gap: .35rem;
+}
+.qs-panel-layout :is(.qs-layout-action,.qs-layout-grip) {
+    color: inherit; font: inherit; font-size: .8rem; padding: .2rem .55rem;
+    border: 1px solid var(--border-color-primary,#777); border-radius: .35rem;
+    background: var(--background-fill-secondary,transparent);
+}
+.qs-panel-layout .qs-layout-action { cursor: pointer; }
+.qs-panel-layout .qs-layout-grip { position: absolute; top: .25rem; left: .15rem; cursor: grab; line-height: 1.1; }
+.qs-panel-layout :is(.qs-layout-action,.qs-layout-grip)[hidden],
+.qs-panel-layout .qs-layout-status:empty { display: none !important; }
+.qs-panel-layout .qs-layout-status { font-size: .8rem; }
+.qs-panel-layout .qs-layout-before::before, .qs-panel-layout .qs-layout-after::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 3px;
+    background: var(--color-accent,#4285f4); pointer-events: none; z-index: 1;
+}
+.qs-panel-layout .qs-layout-before::before { top: -.25rem; }
+.qs-panel-layout .qs-layout-after::after { bottom: -.25rem; }
+
+
+
+
+
+/* The editor lives outside the native header and does not size its controls. */
+#quicksettings > .qs-native-tools { position:absolute; display:flex; width:max-content; visibility:hidden; z-index:3; }
+.qs-native-tools button.qs-native-compact { font-size:.75rem; padding:0 .25rem; line-height:1.15; }
+/* The radio's native flex growth extends empty space after its actual choices. */
+#quicksettings .quicksettings_row > fieldset#setting_emphasis { flex:0 0 max-content; width:max-content; max-width:100%; }
+.qs-native-tools button, .qs-native-dialog button {
+    color:inherit; background:var(--background-fill-secondary,#293347); border:1px solid var(--border-color-primary,#737a89);
+    font:inherit; padding:.3rem .55rem; border-radius:.4rem; cursor:pointer;
+}
+.qs-native-dialog {
+    color:var(--body-text-color,#e8edf3); background:var(--body-background-fill,#111827); border:1px solid #626d7d;
+    position:fixed; inset:auto; top:var(--qs-panel-top,5rem); right:1rem; z-index:20; margin:0;
+    border-radius:.65rem; padding:.8rem; width:min(39rem,calc(100vw - 2rem));
+    max-height:calc(100dvh - var(--qs-panel-top,5rem) - 1rem); overflow:auto;
+}
+.qs-native-dialog h2,.qs-native-dialog h3 { margin:0 0 .4rem; }
+.qs-native-dialog p { margin:.25rem 0 .8rem; }
+.qs-native-lists { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap:.75rem; }
+.qs-native-lists ol { padding:.3rem; margin:0; min-height:3.2rem; border:1px dashed #6b7280; border-radius:.35rem; }
+.qs-native-lists li { display:flex; align-items:center; gap:.25rem; margin:.2rem; cursor:grab; }
+.qs-native-lists li span { flex:1; overflow-wrap:anywhere; }
+.qs-native-dialog button:disabled { opacity:.45; cursor:default; }
+.qs-native-actions { display:flex; gap:.4rem; justify-content:flex-end; flex-wrap:wrap; margin-top:.7rem; }
+.qs-native-actions [role=status] { flex:1; }
+
+/* Keep the labelled entry point visible without taking a row or changing native input widths. */
+.qs-native-tools button.qs-native-label-slot { font-size:.72rem; line-height:1.12; padding:.08rem .3rem; min-height:0; }
+/* The host's minimum button size applies to native scheduler buttons, not drag handles. */
+.qs-panel-layout .qs-layout-grip {
+    box-sizing:border-box; width:1.6rem !important; min-width:0 !important;
+    max-width:1.6rem !important; height:1.4rem; min-height:0 !important; padding:0;
+}
+.qs-panel-layout.qs-layout-editing > .forge-moss-scheduler.qs-layout-item { padding-inline-start:2rem !important; }
+
+/* Color only the three buttons during an open edit session. */
+:is(.qs-native-dialog[open], .qs-panel-layout.qs-layout-editing) button[data-qs-action="save"] {
+    background:#126b5b; border-color:#2aa78e; color:#fff;
+}
+:is(.qs-native-dialog[open], .qs-panel-layout.qs-layout-editing) button[data-qs-action="cancel"] {
+    background:#475569; border-color:#758299; color:#fff;
+}
+:is(.qs-native-dialog[open], .qs-panel-layout.qs-layout-editing) button[data-qs-action="reset"] {
+    background:#875713; border-color:#c38b38; color:#fff;
+}
+
+/* Explicit line breaks are zero-height and leave the original controls at native widths. */
+#quicksettings .qs-native-line-break { display:block; flex:0 0 100%; height:0; margin:0; padding:0; pointer-events:none; }
+#quicksettings > .qs-native-tools > button { min-height:2rem; font-size:.875rem; line-height:1.2; }
