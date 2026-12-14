@@ -42,3 +42,7 @@ Run the command from the WebUI root. Restart the WebUI once after installation s
 | [Upstream Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge) | Source and compatible lower-panel fixture only. | The native header is left untouched; full support and live upstream Forge were not verified. |
 
 The browser checks exercised layout only: no GPU image generation, inference-speed claims, or macOS/Linux validation. Background controls remain visible and interactive while editing.
+
+## License
+
+The Quicksettings Layout source code is released under the [MIT License](LICENSE). Screenshots are provided for documentation; third-party interfaces and assets shown in them remain subject to their respective terms.
